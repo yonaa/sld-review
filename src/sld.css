@@ -10,9 +10,9 @@
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
 .kpi{all:unset;box-sizing:border-box;background:var(--surface);border-radius:15px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
 a.kpi{cursor:pointer}a.kpi:hover{background:var(--raised)}.kpi:focus-visible{outline:2px solid var(--accent)}
-.kpi .v{font:500 34px/1 'Tomorrow';color:var(--strong)}.kpi .v small{font-size:15px;color:var(--muted)}.kpi .l{font-weight:700}.kpi .x{font-size:13px;color:var(--muted)}
+.kpi .v{font:500 34px/1 'Libre Franklin',sans-serif;color:var(--strong)}.kpi .v small{font-size:15px;color:var(--muted)}.kpi .l{font-weight:700}.kpi .x{font-size:13px;color:var(--muted)}
 label.btn input{display:none}
-kbd{font:600 11px 'Tomorrow';padding:1px 5px;border:1px solid var(--line2);border-radius:4px;color:var(--muted)}
+kbd{font:600 11px 'Libre Franklin',sans-serif;padding:1px 5px;border:1px solid var(--line2);border-radius:4px;color:var(--muted)}
 .ghost.sm{width:36px;height:36px}
 /* class colours */
 .g-grey{--c:var(--h-grey)}.g-orange{--c:var(--h-orange)}.g-blue{--c:var(--h-blue)}.g-red{--c:var(--h-red)}.g-green{--c:var(--h-green)}.g-purple{--c:var(--h-purple)}.g-indigo{--c:var(--h-indigo)}
@@ -34,7 +34,7 @@ kbd{font:600 11px 'Tomorrow';padding:1px 5px;border:1px solid var(--line2);borde
 .ico{flex:none;color:var(--strong);background:var(--canvas);border-radius:6px;padding:2px;box-sizing:border-box}
 .ico text,.sld text.lbl{fill:currentColor;font:11px 'Libre Franklin',sans-serif;stroke:none}.sld text.lbl.b{font-weight:700}.sld text.lbl.sm{font-size:10px;opacity:.7}
 .bx{cursor:pointer}.bx rect{fill:color-mix(in srgb,var(--c) 10%,transparent);stroke:var(--c);stroke-width:1.6}
-.bx .tag{font:600 9px 'Tomorrow';fill:var(--c);stroke:var(--canvas);stroke-width:3px;paint-order:stroke}
+.bx .tag{font:600 9px 'Libre Franklin',sans-serif;fill:var(--c);stroke:var(--canvas);stroke-width:3px;paint-order:stroke}
 .bx.rejected rect{stroke-dasharray:4 3;fill:none;opacity:.6}.bx.rejected .tag{opacity:.6;text-decoration:line-through}
 .bx.accepted rect{stroke-width:1.2}.bx.added rect{stroke-dasharray:1 3;stroke-width:2.4}
 .bx.sel rect{stroke-width:3.4;fill:color-mix(in srgb,var(--c) 22%,transparent)}.bx:hover rect{stroke-width:3}
