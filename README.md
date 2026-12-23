@@ -4,7 +4,9 @@ Clickable demo of a review tool for an AI symbol detector on electrical single-l
 
 **Demo data.** Lintas Daya Grid, its substations, feeders, people and detections are fictional. The drawings are generated in the browser, not real plant.
 
-Live: https://yonaa.github.io/sld-review/
+Introduction: https://yonaa.github.io/sld-review/
+
+Demo: https://yonaa.github.io/sld-review/demo/
 
 ## What it does
 
@@ -22,11 +24,11 @@ Seeded, so every load is the same. Each substation is laid out from a few number
 ## Build and test
 
 ```sh
-./build.sh        # src/* -> index.html (single file)
+./build.sh        # src/* -> demo/index.html (single file)
 node smoke.js     # jsdom smoke test
 ```
 
-claude.ai artifact: https://claude.ai/artifact/MdT5sr4Tpxs68KvmFrAuNL (slug a70d9fb1-b555-41c8-8e1b-45e8e71fe5dd). Republish index.html there after every push. Download buttons do nothing inside the artifact viewer; Copy works there.
+claude.ai artifact: https://claude.ai/artifact/MdT5sr4Tpxs68KvmFrAuNL (slug a70d9fb1-b555-41c8-8e1b-45e8e71fe5dd). Republish demo/index.html there after every push. Download buttons do nothing inside the artifact viewer; Copy works there.
 
 ## Spacing
 
