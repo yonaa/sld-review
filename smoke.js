@@ -56,6 +56,7 @@ await click($('#sld .paper')); ok($$('#sld .bx.added').length === nAdd + 1 && $(
 await click($('[data-zoom="1"]')); ok(/%/.test($('[data-zoom="0"]').textContent), 'zoom in'); await click($('[data-zoom="0"]')); ok(/Fit/.test($('[data-zoom="0"]').textContent), 'fit');
 // export
 await click($('[data-act="export"]')); ok($('#dlg').open && $$('#dlg [data-copyx]').length === 3, 'export dialog');
+{ let blob; w.Blob = class { constructor(p) { blob = p[0]; } }; w.URL.createObjectURL = () => 'blob:x'; await click($('#dlg [data-dlx="csv"]')); ok(blob && blob.split('\n').length > 1 && !/,To review,/.test(blob), 'symbol list holds reviewed symbols only'); }
 await click($('#dlg [data-copyx="json"]')); ok(/Copied/.test($('#toast').textContent), 'copy JSON');
 await click($('#dlg [data-dlx="svg"]')); ok(/Download/.test($('#toast').textContent), 'download SVG');
 $('#dlg').open = false;
