@@ -1,6 +1,6 @@
 # SLD Review
 
-Clickable demo of a review tool for an AI symbol detector on electrical single-line diagrams (SLDs), in the Time Blocking style: dark and light, teal outline buttons, Libre Franklin and Tomorrow.
+Clickable demo of a review tool for an AI symbol detector on electrical single-line diagrams (SLDs), in the Time Blocking style: dark and light, teal outline buttons, Libre Franklin.
 
 **Demo data.** Lintas Daya Grid, its substations, feeders, people and detections are fictional. The drawings are generated in the browser, not real plant.
 
