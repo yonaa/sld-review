@@ -174,13 +174,28 @@ kbd{font:600 11px 'Libre Franklin',sans-serif;padding:1px 5px;border:1px solid v
 .g-grey{--c:var(--h-grey)}.g-orange{--c:var(--h-orange)}.g-blue{--c:var(--h-blue)}.g-red{--c:var(--h-red)}.g-green{--c:var(--h-green)}.g-purple{--c:var(--h-purple)}.g-indigo{--c:var(--h-indigo)}
 .sw{display:inline-block;width:14px;height:10px;border-radius:2px;background:var(--c);margin-right:6px;vertical-align:0}.sw.dash{background:none;border:1.5px dashed var(--muted)}
 .legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--muted)}
-/* review layout */
-.rv-head h1{font-size:24px}
-.rv{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:15px;align-items:start}
-@media(max-width:1000px){.rv{grid-template-columns:minmax(0,1fr)}}
-.cv{padding:12px;gap:10px}.tb{gap:8px}.sp{flex:1}
-.canvas{max-height:72vh;overflow:auto;border-radius:10px;background:var(--canvas);border:1px solid var(--line2)}
-@media(max-width:1000px){.canvas{max-height:60vh}}
+/* workspace: files left, drawing centre, detection cards right */
+.tools{display:flex;gap:2px;padding:4px;border-radius:12px;background:var(--surface)}
+.tools a,.tools button,.tools label{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border-radius:9px;font-weight:600;color:var(--text);white-space:nowrap}
+.compact .tools a,.compact .tools button,.compact .tools label{min-height:34px}
+.tools :is(a,button,label):hover{background:var(--nsoft)}.tools .on{background:var(--asoft);color:var(--accent)}.tools :focus-visible{outline:2px solid var(--accent)}
+.wsp #top{border-bottom:0}
+main#view.ws{max-width:none;width:100%;margin:0;padding:0 12px 12px;display:grid;grid-template-columns:auto minmax(0,1fr) 325px;gap:12px}
+.tree,.pn{background:var(--surface);border-radius:15px;padding:10px;overflow:auto}
+.tree{width:255px;display:flex;flex-direction:column;gap:8px;overflow:hidden}.tree.shut{width:56px}.tree.shut .ghost svg{transform:scaleX(-1)}
+.tree .th{gap:4px}.tree .search{flex:1;width:auto;background:var(--canvas)}.tree .mb{display:none}
+.tb{overflow:auto;flex:1}
+.fd,.fl{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:7px;width:100%;min-height:36px;padding:4px 8px;border-radius:8px;font-size:14px}
+.fd{font-weight:700;color:var(--strong)}.fd>svg:first-child{transform:rotate(-90deg)}.fd[aria-expanded=true]>svg:first-child{transform:none}
+.fl{padding-left:32px;color:var(--text)}.fl small{display:block;color:var(--muted);font-size:12px}.fd svg,.fl svg{flex:none}
+.fd:hover,.fl:hover{background:var(--nsoft)}.fl.on{background:var(--asoft);color:var(--accent)}.fd:focus-visible,.fl:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.cv{display:flex;flex-direction:column;gap:8px;align-items:center}
+.cvh,.cvb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}.cvt{text-align:center}.cvt h1{font-size:18px}
+.canvas{flex:1;width:100%;min-height:0;overflow:auto;border-radius:10px;background:var(--canvas)}
+.cvb .sg{background:var(--surface)}
+@media(min-width:1001px){body.wsp{display:flex;flex-direction:column;height:100dvh}.wsp #view.ws{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}}
+@media(max-width:1000px){main#view.ws{grid-template-columns:minmax(0,1fr)}.tree,.tree.shut{width:auto}.tree .mb{display:inline;font-weight:700}.tree .ghost{width:auto;padding:0 10px;gap:8px}.tb{max-height:40vh}.canvas{height:min(60vh,105vw);flex:none}.pn{overflow:visible}}
+@media(max-width:700px){#top{gap:8px}.tools a,.tools button,.tools label{padding:0 10px;gap:6px;font-size:13px}.tools svg{display:none}#top .ddw{order:-1;margin-left:auto}#top .logo{order:-2}#top>.sp{display:none}}
 .sld{display:block;max-width:none;height:auto;color:var(--text)}
 .sld.adding{cursor:crosshair}
 .sld .paper{fill:var(--canvas)}
@@ -194,18 +209,22 @@ kbd{font:600 11px 'Libre Franklin',sans-serif;padding:1px 5px;border:1px solid v
 .bx.rejected rect{stroke-dasharray:4 3;fill:none;opacity:.6}.bx.rejected .tag{opacity:.6;text-decoration:line-through}
 .bx.accepted rect{stroke-width:1.2}.bx.added rect{stroke-dasharray:1 3;stroke-width:2.4}
 .bx.sel rect{stroke-width:3.4;fill:color-mix(in srgb,var(--c) 22%,transparent)}.bx:hover rect{stroke-width:3}
-/* detection list */
-.pn{gap:12px;position:sticky;top:90px;max-height:calc(100vh - 110px);overflow:auto}
-@media(max-width:1000px){.pn{position:static;max-height:none}}
-.dl-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
-.dr{border:1px solid transparent;border-radius:10px;padding:4px 6px}.dr.on{border-color:var(--accent);background:var(--nsoft)}
-.dsel{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:4px}
-.dsel:focus-visible{outline:2px solid var(--accent);border-radius:8px}
-.cf{display:flex;flex-direction:column;align-items:flex-end;gap:3px;width:62px;flex:none}.cf .track{width:100%;height:6px}
-.drs{padding:0 4px 6px 44px}.act{padding:4px 4px 8px 44px;gap:8px}
+/* detection cards */
+.pn{display:flex;flex-direction:column;gap:10px}.pn>*{flex:none}
+.pnh{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:36px}.pnh .link{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.pnh .el{overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.pnh .picker{left:auto;right:0}
+.flt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px;padding:0 4px;font-size:13px;color:var(--muted);border-radius:6px}.flt:hover{color:var(--text)}.flt:focus-visible{outline:2px solid var(--accent)}.flt[aria-expanded=true] svg{transform:rotate(180deg)}
+.fbox{display:flex;flex-direction:column;gap:10px;padding-bottom:4px}.fbox input[type=range]{accent-color:var(--accent);padding:0}
+.dl-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.dr{background:var(--canvas);border:1px solid transparent;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}.dr.on{border-color:var(--accent)}
+.dsel{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.dsel:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.dt,.dk,.kv{display:flex;align-items:center;justify-content:space-between;gap:10px}.dt b{color:var(--strong)}.dt .badge b{color:var(--c)}
+.dk small{display:block;color:var(--muted);font-size:12px}.kv span{color:var(--muted)}.kv b{color:var(--strong);font-weight:600}.kv b.w-t{color:var(--warn)}
+.act{display:flex;gap:6px}.act .grow .btn{width:100%}
 .picker{left:0;right:auto;max-height:340px;overflow:auto;min-width:280px}
 .picker small{display:inline;color:var(--muted)}
-.dr.rejected b{text-decoration:line-through;color:var(--muted)}
+.dr.rejected .cn{text-decoration:line-through;color:var(--muted)}
 /* analyzer */
 .hb{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--track);min-width:120px;margin-bottom:3px}.hb i{display:block;height:100%}
 .an td:nth-child(2){width:45%}
@@ -443,7 +462,7 @@ const drawingSvg = (d, opts = {}) => {
     <g>${d.labels.map(([x, y, t, a, b]) => `<text x="${x}" y="${y}" text-anchor="${a}" class="lbl ${b ? 'b' : ''}">${esc(t)}</text>`).join('')}</g>
     <text x="${d.W - 16}" y="${d.H - 12}" text-anchor="end" class="lbl sm">${esc(d.sheet)} rev ${esc(d.rev)} · ${esc(d.name)} · demo drawing</text>`;
   const boxes = opts.clean ? xs.filter(x => x.st !== 'rejected') : xs;
-  return `<svg viewBox="0 0 ${d.W} ${d.H}" ${(opts.z || S.zoom) === 'fit' ? 'style="width:100%"' : `width="${Math.round(d.W * (opts.z || S.zoom))}"`} class="sld ${adding ? 'adding' : ''}" role="img" aria-label="Single-line diagram ${esc(d.name)} with ${boxes.length} detection boxes" id="sld">${base}
+  return `<svg viewBox="0 0 ${d.W} ${d.H}" ${(opts.z || S.zoom) === 'fit' ? 'data-fit style="width:100%;height:100%"' : `width="${Math.round(d.W * (opts.z || S.zoom))}"`} class="sld ${adding ? 'adding' : ''}" role="img" aria-label="Single-line diagram ${esc(d.name)} with ${boxes.length} detection boxes" id="sld">${base}
     <g class="boxes">${boxes.map(x => { const [a, b, c, e] = x.box, g = CLS[x.c].g; return `<g class="bx g-${g} ${x.st} ${sel === x.id ? 'sel' : ''}" data-det="${x.id}"><rect x="${a}" y="${b}" width="${c - a}" height="${e - b}" rx="3"/>${opts.clean ? '' : `<text x="${a}" y="${b - 3}" class="tag">${SHORT[x.c]} ${x.conf == null ? '+' : x.conf.toFixed(2)}</text>`}</g>`; }).join('')}</g></svg>`;
 };
 
@@ -456,14 +475,16 @@ const dlg = (html, onOk) => { const d = $('#dlg'); d.innerHTML = `<form method="
 const closeX = '<button type="button" class="ghost" data-x aria-label="Close">✕</button>';
 const applyTheme = () => { const a = document.documentElement.dataset.theme, th = S.theme || a || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); document.body.classList.toggle('light', th === 'light'); };
 const demo = '<p class="demo">Demo data. Lintas Daya Grid, its substations, feeders, people and detections are fictional. Drawings are generated, not real plant.</p>';
-const route = () => location.hash.slice(1) || 'drawings';
+const route = () => location.hash.slice(1) || 'd-' + (DR(S.last) ? S.last : 's5');
 
 /* ---------- shell ---------- */
-const NAV = [['drawings', 'Drawings'], ['analyzer', 'Analyzer'], ['symbols', 'Symbol library']];
+const I = d => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const IC = { imp: I('<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>'), exp: I('<path d="M12 15V3M7 8l5-5 5 5M4 15v5h16v-5"/>'), an: I('<circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4M9 9l-2 2 2 2m4-4 2 2-2 2"/>'), sy: I('<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/><path d="M1 12h3m16 0h3"/>'), dir: I('<path d="M3 6h6l2 2h10v11H3z"/>'), doc: I('<path d="M6 3h8l4 4v14H6zM14 3v4h4"/>'), side: I('<path d="M4 4v16M20 12H8m5-5-5 5 5 5"/>'), rep: I('<path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/>'), all: I('<path d="M4 6h16M4 12h16M4 18h16"/>') };
 const shell = () => { applyDens();
-  const r = route(), u = me(), cur = r.startsWith('d-') ? 'drawings' : r;
-  $('#top').innerHTML = `<a class="logo" href="#drawings" style="text-decoration:none"><b></b>SLD Review <small class="dsk">${esc(ORG.n)}</small></a>
-  <nav class="mainnav" aria-label="Main">${NAV.map(([h, l]) => `<a href="#${h}" class="${cur === h ? 'on' : ''}" ${cur === h ? 'aria-current="page"' : ''}>${l}</a>`).join('')}</nav><span class="sp"></span>
+  const r = route(), u = me(), on = h => r === h ? 'class="on" aria-current="page"' : '';
+  $('#top').innerHTML = `<a class="logo" href="#d-${DR(S.last) ? S.last : 's5'}" style="text-decoration:none"><b></b>SLD Review <small class="dsk">${esc(ORG.n)}</small></a>
+  <div class="tools"><label tabindex="0">${IC.imp}<span>Import</span><input type="file" accept="image/png,image/jpeg,image/svg+xml" data-act="import" hidden></label><button data-act="export">${IC.exp}<span>Export</span></button></div>
+  <nav class="tools" aria-label="Main"><a href="#analyzer" ${on('analyzer')}>${IC.an}<span>Analyzer</span></a><a href="#symbols" ${on('symbols')}>${IC.sy}<span>Symbols</span></a><a href="#drawings" ${on('drawings')}>${IC.all}<span>Drawings</span></a></nav><span class="sp"></span>
   <span class="s muted dsk">Model <b class="num strong">${MODEL.n} ${MODEL.v}</b></span>
   <div class="ddw"><button class="dd" data-pop="me" aria-haspopup="true" aria-expanded="${pop === 'me'}" aria-label="Reviewer and theme"><span class="av" style="--c:${u.c}">${u.n.split(' ').map(x => x[0]).join('')}</span><span class="dsk">${esc(u.n.split(' ')[0])}</span> ${CHEV}</button>${pop === 'me' ? `<div class="pop" role="menu">
     <div class="over" style="padding:8px 12px">Reviewing as</div>${REVIEWERS.map(r => `<button role="menuitemradio" aria-checked="${S.me === r.id}" data-me="${r.id}">${esc(r.n)}<small>${esc(r.role)}</small></button>`).join('')}
@@ -477,7 +498,7 @@ const drawings = () => {
   const q = S.dq.trim().toLowerCase(), list = allDr().filter(d => (!q || (d.name + ' ' + d.sheet).toLowerCase().includes(q)) && (S.ds === 'all' || drSt(d.id)[0] === S.ds));
   const pend = DRAWINGS.reduce((t, d) => t + dets(d.id).filter(x => shown(d.id, x) && x.st === 'pending').length, 0), rev = DRAWINGS.flatMap(d => dets(d.id).filter(x => x.st !== 'pending' && x.conf != null));
   const n = k => allDr().filter(d => drSt(d.id)[0] === k).length;
-  return `<div class="title"><div><h1>Drawings</h1><p class="muted">Single-line diagrams read by the symbol detector. Open one to check what it found.</p></div><label class="btn" tabindex="0">Import drawing<input type="file" accept="image/png,image/jpeg,image/svg+xml" data-act="import" hidden></label></div>
+  return `<div class="title"><div><h1>Drawings</h1><p class="muted">Single-line diagrams read by the symbol detector. Open one to check what it found.</p></div></div>
   <div class="kpis"><div class="kpi st"><span class="v">${DRAWINGS.length}</span><span class="l">Drawings</span><span class="x">${n('done')} reviewed</span></div><div class="kpi st"><span class="v">${pend}</span><span class="l">Detections to review</span><span class="x">at confidence ${S.th.toFixed(2)} and up</span></div>
     <a class="kpi" href="#analyzer"><span class="v">${pct(rev.filter(x => x.st === 'accepted').length, rev.length) ?? '—'}<small>%</small></span><span class="l">Model right so far</span><span class="x">of ${rev.length} reviewed detections · see the analyzer</span></a></div>
   <div class="row wrap" style="justify-content:space-between">${chips('ds', S.ds, [['all', 'All', allDr().length], ['new', 'Not reviewed', n('new')], ['part', 'In review', n('part')], ['done', 'Reviewed', n('done')]])}<input class="search" type="search" aria-label="Search drawings" placeholder="Substation or sheet" value="${esc(S.dq)}" data-in="dq"></div>
@@ -492,22 +513,28 @@ const review = id => {
   const cnt = k => vis.filter(x => S.fs === 'all' || (S.fs === 'open' ? x.st === 'pending' : x.st === S.fs)).filter(x => x.c === k).length;
   const sc = st => vis.filter(x => (st === 'open' ? x.st === 'pending' : st === 'all' || x.st === st) && (!S.fc || x.c === S.fc)).length;
   const hi = vis.filter(x => x.st === 'pending' && x.conf >= .9 && (!S.fc || x.c === S.fc)).length;
-  const row = x => { const k = CLS[x.c], on = sel === x.id; return `<li class="dr ${on ? 'on' : ''} ${x.st}" data-det="${x.id}"><button class="dsel" data-det="${x.id}" aria-expanded="${on}">${icon(x.c)}<span class="grow"><b>${esc(k.n)}</b>${x.was ? `<span class="s muted"> · was ${esc(CLS[x.was].n.toLowerCase())}</span>` : ''}<br><span class="s muted num">${k.code}</span></span><span class="cf">${x.conf == null ? '<span class="s muted">manual</span>' : `<span class="num s">${x.conf.toFixed(2)}</span><span class="track"><i style="width:${x.conf * 100}%;background:${x.conf < .6 ? 'var(--warn)' : 'var(--accent)'}"></i></span>`}</span></button>
-    ${x.st !== 'pending' ? `<div class="drs">${stB(x.st)}</div>` : ''}${on ? `<div class="act row wrap"><button class="btn sm" data-acc="${x.id}" ${x.st === 'accepted' ? 'disabled' : ''}>✓ Correct <kbd>A</kbd></button><button class="btn sm dg" data-rej="${x.id}" ${x.st === 'rejected' ? 'disabled' : ''}>✕ Not a symbol <kbd>R</kbd></button><div class="ddw"><button class="btn sm q" data-pick="${x.id}" aria-haspopup="true" aria-expanded="${picker === x.id}">↺ Change class <kbd>C</kbd> ${CHEV}</button>${picker === x.id ? `<div class="pop picker" role="menu">${Object.entries(CLS).map(([c, kk]) => `<button role="menuitemradio" aria-checked="${x.c === c}" data-setc="${x.id}:${c}"><span class="row" style="gap:10px">${icon(c, 30)}<span><b>${esc(kk.n)}</b><small class="num"> ${kk.code}</small></span></span></button>`).join('')}</div>` : ''}</div>${x.st !== 'pending' && x.st !== 'added' ? `<button class="link s" data-undo1="${x.id}">Back to review</button>` : ''}${x.st === 'added' ? `<button class="link s d-t" data-del="${x.id}">Remove</button>` : ''}</div>` : ''}</li>`; };
-  return `<div class="rv-head"><div class="row wrap" style="gap:8px"><a class="link s" href="#drawings">${LEFT} Drawings</a><span class="muted">·</span><button class="ghost sm" data-go="d-${allDr()[(i - 1 + allDr().length) % allDr().length].id}" aria-label="Previous drawing">${LEFT}</button><h1>${esc(d.name)}</h1><button class="ghost sm" data-go="d-${allDr()[(i + 1) % allDr().length].id}" aria-label="Next drawing">${RIGHT}</button>${badge(...drSt(id).slice(1))}</div>
-    <p class="s muted">${esc(d.sheet)} rev ${esc(d.rev)}${d.hv ? ` · ${d.hv}/${d.mv} kV` : ''} · detector ${esc(MODEL.n)} ${MODEL.v} ran ${fmtD(d.ran)}</p></div>
-  <div class="rv">
-    <section class="card cv"><div class="row wrap tb"><div class="sg" role="group" aria-label="Zoom"><button data-zoom="-1" aria-label="Zoom out">−</button><button data-zoom="0" aria-pressed="${S.zoom === 'fit'}">${S.zoom === 'fit' ? 'Fit' : `<span class="num">${Math.round(S.zoom * 100)}%</span>`}</button><button data-zoom="1" aria-label="Zoom in">+</button></div>
-      <button class="btn sm ${adding ? '' : 'q'}" data-act="add" aria-pressed="${adding}">${adding ? 'Click the missed symbol…' : '+ Add missed symbol'}</button><span class="sp"></span><button class="btn sm q" data-act="export">Export</button></div>
-      <div class="scroll canvas" id="canvas">${drawingSvg(d)}</div>
-      <div class="legend">${[...new Set(Object.values(CLS).map(k => k.g))].map(g => `<span><i class="sw g-${g}"></i>${Object.values(CLS).filter(k => k.g === g).map(k => esc(k.n.toLowerCase())).join(', ')}</span>`).join('')}<span><i class="sw dash"></i>marked not a symbol</span></div></section>
-    <section class="card pn"><div class="head"><h2>Detections</h2><span class="s muted">${vis.length} shown${hid ? ` · ${hid} below threshold` : ''}</span></div>
-      <label class="field"><span>Confidence threshold <b class="num strong">${S.th.toFixed(2)}</b></span><input type="range" min="0.2" max="0.95" step="0.05" value="${S.th}" data-in="th" aria-label="Confidence threshold"></label>
-      ${chips('fs', S.fs, [['open', 'To review', sc('open')], ['accepted', 'Correct', sc('accepted')], ['changed', 'Fixed', sc('changed')], ['rejected', 'Not a symbol', sc('rejected')], ['added', 'Added', sc('added')], ['all', 'All', sc('all')]])}
-      <div class="ddw"><button class="dd" data-pop="fc" aria-haspopup="true" aria-expanded="${pop === 'fc'}">${S.fc ? icon(S.fc, 20) + ' ' + esc(CLS[S.fc].n) : 'All classes'} ${CHEV}</button>${pop === 'fc' ? `<div class="pop picker" role="menu"><button role="menuitemradio" aria-checked="${!S.fc}" data-fc="">All classes</button>${Object.entries(CLS).map(([c, k]) => `<button role="menuitemradio" aria-checked="${S.fc === c}" data-fc="${c}"><span class="row" style="gap:10px">${icon(c, 26)}<span>${esc(k.n)} <span class="n num">${cnt(c)}</span></span></span></button>`).join('')}</div>` : ''}</div>
-      ${hi ? `<button class="btn sm q" data-act="bulk">✓ Mark ${hi} with confidence 0.90 and up as correct</button>` : ''}
-      ${list.length ? `<ul class="dl-list" aria-label="Detections">${list.map(row).join('')}</ul><p class="s muted">Keys: <kbd>J</kbd>/<kbd>K</kbd> next and previous, <kbd>A</kbd> correct, <kbd>R</kbd> not a symbol, <kbd>C</kbd> change class.</p>` : `<div class="empty"><p class="strong">${S.fs === 'open' && vis.length ? 'Nothing left to review here.' : 'No detections match.'}</p>${S.fs === 'open' && vis.length ? '<p class="muted">Check the drawing for symbols the detector missed, then export.</p>' : ''}<button class="btn sm q" data-chip="fs" data-v="all">Show all</button></div>`}
-    </section></div>${demo}`;
+  const open = S.side ?? matchMedia('(min-width:1001px)').matches, q = (S.tq || '').trim().toLowerCase();
+  const DIRS = [['150 kV substations', t => t.hv === 150], ['70 kV substations', t => t.hv === 70], ['Imported', t => !t.hv]].map(([n, f], k) => [n, allDr().filter(t => f(t) && (!q || (t.name + ' ' + t.sheet).toLowerCase().includes(q))), k]).filter(g => g[1].length);
+  const tree = `<aside class="tree ${open ? '' : 'shut'}" aria-label="Drawing files"><div class="row th">${open ? `<input class="search" type="search" aria-label="Search files" placeholder="Search" value="${esc(S.tq || '')}" data-in="tq">` : ''}<button class="ghost sm" data-act="side" aria-expanded="${open}" aria-label="${open ? 'Hide' : 'Show'} files">${IC.side}<span class="mb">Files</span></button></div>
+    ${open ? `<div class="tb">${DIRS.map(([n, l, k]) => { const o = q || !(S.shut || []).includes(k); return `<button class="fd" data-dir="${k}" aria-expanded="${!!o}">${CHEV}${IC.dir}<span>${n}</span></button>${o ? l.map(t => { const st = drSt(t.id); return `<a class="fl ${t.id === id ? 'on' : ''}" ${t.id === id ? 'aria-current="page"' : ''} href="#d-${t.id}" title="${esc(t.name)} · ${esc(st[1])}">${IC.doc}<span class="grow">${esc(t.name)}<small>${esc(st[1])}</small></span></a>`; }).join('') : ''}`; }).join('') || '<p class="s muted" style="padding:10px">No files match.</p>'}</div>` : ''}</aside>`;
+  const row = x => { const k = CLS[x.c], on = sel === x.id, [a, b, c, e] = x.box, no = all.indexOf(x) + 1; return `<li class="dr ${on ? 'on' : ''} ${x.st}" data-det="${x.id}"><button class="dsel" data-det="${x.id}" aria-expanded="${on}"><span class="dt"><b>Detection ${no}</b>${x.st !== 'pending' ? stB(x.st) : ''}</span>
+      <span class="dk"><span class="grow"><small>Class</small><b class="cn">${esc(k.n)}</b>${x.was ? `<small>was ${esc(CLS[x.was].n.toLowerCase())}</small>` : ''}</span>${icon(x.c, 34)}</span>
+      <span class="kv"><span>Confidence</span><b class="${x.conf != null && x.conf < .6 ? 'w-t' : ''}">${x.conf == null ? 'added by hand' : x.conf.toFixed(3)}</b></span><span class="kv"><span>BBox</span><b>(${[a, b, c, e].map(v => Math.round(v)).join(', ')})</b></span><span class="kv"><span>Size</span><b>${Math.round(c - a)} x ${Math.round(e - b)}</b></span></button>
+    <div class="act"><div class="ddw grow"><button class="btn sm q" data-pick="${x.id}" aria-haspopup="true" aria-expanded="${picker === x.id}">${IC.rep} Replace</button>${picker === x.id ? `<div class="pop picker" role="menu">${Object.entries(CLS).map(([c, kk]) => `<button role="menuitemradio" aria-checked="${x.c === c}" data-setc="${x.id}:${c}"><span class="row" style="gap:10px">${icon(c, 30)}<span><b>${esc(kk.n)}</b><small class="num"> ${kk.code}</small></span></span></button>`).join('')}</div>` : ''}</div>
+      <button class="btn sm" data-acc="${x.id}" ${x.st === 'accepted' ? 'disabled' : ''} aria-label="Correct" title="Correct (A)">✓</button><button class="btn sm dg" data-rej="${x.id}" ${x.st === 'rejected' ? 'disabled' : ''} aria-label="Not a symbol" title="Not a symbol (R)">✕</button></div>
+    ${x.st !== 'pending' && x.st !== 'added' ? `<button class="link s" data-undo1="${x.id}">Back to review</button>` : ''}${x.st === 'added' ? `<button class="link s d-t" data-del="${x.id}">Remove</button>` : ''}</li>`; };
+  const FS = { open: 'To review', accepted: 'Correct', changed: 'Fixed', rejected: 'Not a symbol', added: 'Added', all: 'All' };
+  return `${tree}
+    <section class="cv" aria-label="Drawing"><div class="cvh"><button class="ghost sm" data-go="d-${allDr()[(i - 1 + allDr().length) % allDr().length].id}" aria-label="Previous drawing">${LEFT}</button><div class="cvt"><h1>${esc(d.name)}</h1><p class="s muted">${esc(d.sheet)} rev ${esc(d.rev)}${d.hv ? ` · ${d.hv}/${d.mv} kV` : ''}</p></div><button class="ghost sm" data-go="d-${allDr()[(i + 1) % allDr().length].id}" aria-label="Next drawing">${RIGHT}</button></div>
+      <div class="canvas" id="canvas">${drawingSvg(d)}</div>
+      <div class="cvb"><div class="sg" role="group" aria-label="Zoom"><button data-zoom="-1" aria-label="Zoom out">−</button><button data-zoom="0" aria-pressed="${S.zoom === 'fit'}">${S.zoom === 'fit' ? 'Fit' : `<span class="num">${Math.round(S.zoom * 100)}%</span>`}</button><button data-zoom="1" aria-label="Zoom in">+</button></div><button class="btn sm ${adding ? '' : 'q'}" data-act="add" aria-pressed="${adding}">${adding ? 'Click the missed symbol…' : '+ Add missed symbol'}</button></div>
+      <p class="demo">Demo data. The company, substations and detections are fictional.</p></section>
+    <section class="pn" aria-label="Detections"><div class="pnh">${S.fc ? `<button class="link" data-fc="">${LEFT} Back</button>` : `<h2>Detections</h2>`}<div class="ddw"><button class="dd" data-pop="fc" aria-haspopup="true" aria-expanded="${pop === 'fc'}"><span class="el">${S.fc ? esc(CLS[S.fc].n) : 'All classes'}</span> ${CHEV}</button>${pop === 'fc' ? `<div class="pop picker" role="menu"><button role="menuitemradio" aria-checked="${!S.fc}" data-fc="">All classes</button>${Object.entries(CLS).map(([c, k]) => `<button role="menuitemradio" aria-checked="${S.fc === c}" data-fc="${c}"><span class="row" style="gap:10px">${icon(c, 26)}<span>${esc(k.n)} <span class="n num">${cnt(c)}</span></span></span></button>`).join('')}</div>` : ''}</div></div>
+      <button class="flt" data-act="flt" aria-expanded="${!!S.flt}"><span>${FS[S.fs]} <b>${sc(S.fs)}</b> · confidence ≥ <b>${S.th.toFixed(2)}</b></span>${CHEV}</button>
+      ${S.flt ? `<div class="fbox"><label class="field"><span>Confidence threshold <b class="num strong">${S.th.toFixed(2)}</b>${hid ? ` · ${hid} below threshold` : ''}</span><input type="range" min="0.2" max="0.95" step="0.05" value="${S.th}" data-in="th" aria-label="Confidence threshold"></label>
+      ${chips('fs', S.fs, Object.entries(FS).map(([k, l]) => [k, l, sc(k)]))}${hi ? `<button class="btn sm q" data-act="bulk">✓ Mark ${hi} from 0.90 up as correct</button>` : ''}<p class="s muted">Keys: <kbd>J</kbd>/<kbd>K</kbd> next and previous, <kbd>A</kbd> correct, <kbd>R</kbd> not a symbol, <kbd>C</kbd> replace.</p></div>` : ''}
+      ${list.length ? `<ul class="dl-list" aria-label="Detections">${list.map(row).join('')}</ul>` : `<div class="empty"><p class="strong">${S.fs === 'open' && vis.length ? 'Nothing left to review here.' : 'No detections match.'}</p>${S.fs === 'open' && vis.length ? '<p class="muted">Check the drawing for symbols the detector missed, then export.</p>' : ''}<button class="btn sm q" data-chip="fs" data-v="all">Show all</button></div>`}
+    </section>`;
 };
 
 /* ---------- page: analyzer ---------- */
@@ -574,16 +601,18 @@ const exportDlg = d => {
 /* ---------- render ---------- */
 const labelCells = () => $$('.stack td:not([data-l])').forEach(c => { c.dataset.l = c.closest('table').tHead?.rows[0].cells[c.cellIndex]?.textContent || ''; });
 const render = () => {
-  applyTheme(); shell(); const r = route();
+  applyTheme(); shell(); const r = route(), ws = r.startsWith('d-') && !!DR(r.slice(2)), pos = ['.tb', '.pn', '#canvas'].map(q => [q, $(q)?.scrollTop || 0, $(q)?.scrollLeft || 0]);
+  if (ws) S.last = r.slice(2);
+  document.body.classList.toggle('wsp', ws); $('#view').classList.toggle('ws', ws);
   $('#view').innerHTML = r === 'analyzer' ? analyzer() : r === 'symbols' ? symbols() : r.startsWith('d-') ? review(r.slice(2)) : drawings();
-  labelCells(); save();
+  labelCells(); save(); pos.forEach(([q, t, l]) => { const e = $(q); if (e) { e.scrollTop = t; e.scrollLeft = l; } });
 };
 const safe = () => { try { render(); } catch (e) { $('#view').innerHTML = `<div class="note d">Something went wrong: ${esc(e.message)} <button class="link" data-act="reset">Reset demo data</button></div>`; console.error(e); } };
 
 /* ---------- events ---------- */
 document.addEventListener('click', e => {
   const t = e.target, b = t.closest('button,a,[data-go],.bx'), d = b?.dataset || {};
-  if (adding && t.closest('#sld') && !t.closest('.bx')) { const svg = $('#sld'), r = svg.getBoundingClientRect(), dr = DR(route().slice(2)), k = dr.W / r.width, x = Math.round((e.clientX - r.left) * k), y = Math.round((e.clientY - r.top) * k); snap(); const id = dr.id + '-a' + Date.now().toString(36); dets(dr.id).push({ id, c: S.fc || 'cb', conf: null, box: [x - 16, y - 16, x + 16, y + 16], st: 'added', by: S.me, at: TODAY }); adding = false; sel = id; picker = id; S.fs = 'added'; save(); safe(); toast('Box added. Pick its class.', true); return; }
+  if (adding && t.closest('#sld') && !t.closest('.bx')) { const svg = $('#sld'), r = svg.getBoundingClientRect(), dr = DR(route().slice(2)), k = Math.min(r.width / dr.W, r.height / dr.H), x = Math.round((e.clientX - r.left - (r.width - dr.W * k) / 2) / k), y = Math.round((e.clientY - r.top - (r.height - dr.H * k) / 2) / k); snap(); const id = dr.id + '-a' + Date.now().toString(36); dets(dr.id).push({ id, c: S.fc || 'cb', conf: null, box: [x - 16, y - 16, x + 16, y + 16], st: 'added', by: S.me, at: TODAY }); adding = false; sel = id; picker = id; S.fs = 'added'; save(); safe(); toast('Box added. Pick its class.', true); return; }
   if ((pop || picker) && !t.closest('.pop') && d.pop !== pop && !d.pick) { pop = null; picker = null; if (!b) return safe(); }
   if (!b) return;
   if (b.hasAttribute('data-x')) { e.preventDefault(); $('#dlg').close(); return; }
@@ -603,9 +632,12 @@ document.addEventListener('click', e => {
   if (d.zoom != null) { const z = [.5, .75, 1, 1.25, 1.5, 2], i = z.indexOf(S.zoom); S.zoom = +d.zoom === 0 ? 'fit' : z[Math.max(0, Math.min(z.length - 1, (i < 0 ? 1 : i) + +d.zoom))]; return safe(); }
   if (d.th) { S.th = +d.th; save(); toast(`Threshold set to ${(+d.th).toFixed(1)}.`); return safe(); }
   if (d.showc) { const [c, id] = d.showc.split(':'); S.fc = c; S.fs = 'all'; location.hash = 'd-' + id; return; }
+  if (d.dir) { const k = +d.dir, l = S.shut || []; S.shut = l.includes(k) ? l.filter(x => x !== k) : l.concat(k); return safe(); }
   const a = d.act;
+  if (a === 'side') { S.side = b.getAttribute('aria-expanded') !== 'true'; return safe(); }
+  if (a === 'flt') { S.flt = !S.flt; return safe(); }
   if (a === 'add') { adding = !adding; return safe(); }
-  if (a === 'export') return exportDlg(DR(route().slice(2)));
+  if (a === 'export') return exportDlg(DR(route().slice(2)) || DR(S.last) || DRAWINGS[0]);
   if (a === 'bulk') { const did = route().slice(2); snap(); const xs = dets(did).filter(x => x.st === 'pending' && x.conf >= .9 && shown(did, x) && (!S.fc || x.c === S.fc)); xs.forEach(x => { x.st = 'accepted'; stamp(x); }); save(); safe(); return toast(`${xs.length} detections marked correct.`, true); }
   if (a === 'cleard') { S.dq = ''; S.ds = 'all'; return safe(); }
   if (a === 'reset') { snap(); const th = S.theme; S = fresh(); S.theme = th; pop = null; sel = null; save(); safe(); return toast('Demo data reset.', true); }
@@ -613,6 +645,7 @@ document.addEventListener('click', e => {
 let qT;
 document.addEventListener('input', e => { const k = e.target.dataset.in;
   if (k === 'dq') { clearTimeout(qT); qT = setTimeout(() => { S.dq = e.target.value; safe(); const el = $('[data-in="dq"]'); el.focus(); el.setSelectionRange(el.value.length, el.value.length); }, 200); }
+  if (k === 'tq') { S.tq = e.target.value; safe(); const el = $('[data-in="tq"]'); el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
   if (k === 'th') { S.th = +e.target.value; clearTimeout(qT); qT = setTimeout(() => { safe(); $('[data-in="th"]')?.focus(); }, 120); } });
 document.addEventListener('change', e => { const el = e.target; if (el.dataset.act === 'import' && el.files[0]) { const f = el.files[0]; if (f.size > 8e6) return toast('That file is over 8 MB. Use a smaller image.'); const rd = new FileReader(); rd.onload = () => { const im = new Image(); im.onload = () => { const id = 'u' + (IMPORTS.length + 1); IMPORTS.push({ id, name: f.name.replace(/\.[^.]+$/, ''), sheet: 'Upload ' + (IMPORTS.length + 1), rev: '—', W: im.naturalWidth || 1000, H: im.naturalHeight || 700, img: rd.result, ran: null, sy: [], wires: [], labels: [] }); S.det[id] = []; S.fs = 'all'; location.hash = 'd-' + id; toast('Drawing loaded. The detector does not run in this demo: add symbols by hand.'); }; im.onerror = () => toast('That file could not be read as an image.'); im.src = rd.result; }; rd.readAsDataURL(f); } });
 document.addEventListener('keydown', e => {
@@ -622,7 +655,7 @@ document.addEventListener('keydown', e => {
   if (k === 'j' || k === 'k') { e.preventDefault(); const n = l[k === 'j' ? Math.min(l.length - 1, i + 1) : Math.max(0, i - 1)]; if (n) { sel = n.id; picker = null; safe(); focusSel(); } }
   if (sel && k === 'a') decide(sel, 'accepted'); if (sel && k === 'r') decide(sel, 'rejected'); if (sel && k === 'c') { picker = sel; safe(); $('.picker button')?.focus(); }
 });
-addEventListener('hashchange', () => { pop = null; picker = null; adding = false; sel = null; if ($('#dlg').open) $('#dlg').close(); const r = route(); if (r.startsWith('d-') && DR(r.slice(2)) && S.fs === 'open' && !dets(r.slice(2)).some(x => x.st === 'pending' && shown(r.slice(2), x))) S.fs = 'all'; safe(); scrollTo?.(0, 0); });
+addEventListener('hashchange', () => { pop = null; picker = null; adding = false; sel = null; if ($('#dlg').open) $('#dlg').close(); const r = route(); if (r.startsWith('d-') && DR(r.slice(2)) && S.fs === 'open' && !dets(r.slice(2)).some(x => x.st === 'pending' && shown(r.slice(2), x))) S.fs = 'all'; safe(); scrollTo?.(0, 0); const pn = $('.pn'); if (pn) pn.scrollTop = 0; });
 new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 try { matchMedia('(prefers-color-scheme: light)').addEventListener('change', applyTheme); } catch (e) { }
 safe();

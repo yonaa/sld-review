@@ -5,12 +5,20 @@ let pass = 0, fail = 0; const ok = (c, m) => { c ? pass++ : (fail++, console.log
 const boot = (pre, hash = '') => new JSDOM(html, { runScripts: 'dangerously', url: 'https://x.test/' + hash, pretendToBeVisual: true, beforeParse(w) { if (pre) w.localStorage.setItem('ldg-sld-review-v1', pre); w.matchMedia = () => ({ matches: false, addEventListener() { } }); w.HTMLDialogElement.prototype.showModal = function () { this.open = true; }; w.HTMLDialogElement.prototype.close = function () { this.open = false; }; w.navigator.clipboard = { writeText: async () => { } }; w.URL.createObjectURL = () => 'blob:x'; } });
 const sleep = (ms = 30) => new Promise(r => setTimeout(r, ms));
 (async () => {
-for (const pre of ['x', 'null', '{"v":1}', '{"v":1,"det":{},"th":"a"}']) { const x = boot(pre); await sleep(); ok(x.window.document.querySelector('h1')?.textContent === 'Drawings', 'state ' + pre); }
+for (const pre of ['x', 'null', '{"v":1}', '{"v":1,"det":{},"th":"a"}']) { const x = boot(pre); await sleep(); ok(/^GI /.test(x.window.document.querySelector('h1')?.textContent), 'state ' + pre); }
 const w = boot().window, d = w.document, $ = s => d.querySelector(s), $$ = s => [...d.querySelectorAll(s)], errs = []; w.addEventListener('error', e => errs.push(e.message));
 const click = async el => { if (!el) throw new Error('missing ' + new Error().stack.split('\n')[2]); el.dispatchEvent(new w.MouseEvent('click', { bubbles: true, clientX: 200, clientY: 200 })); await sleep(); };
 const key = async k => { d.dispatchEvent(new w.KeyboardEvent('keydown', { key: k, bubbles: true })); await sleep(); };
 const go = async h => { w.location.hash = h; await sleep(60); };
 await sleep();
+// opens in the workspace: files, drawing, cards
+ok($('.tree') && $('#sld') && $('.pn .dr'), 'opens on files + drawing + cards');
+if ($('[data-act="side"]').getAttribute('aria-expanded') === 'false') await click($('[data-act="side"]'));
+ok($$('.fl').length === 8 && $$('.fd').length === 2, 'file tree');
+await click($('.fd')); ok($$('.fl').length < 8, 'folder closes'); await click($('.fd'));
+{ const q = $('[data-in="tq"]'); q.value = 'arum'; q.dispatchEvent(new w.Event('input', { bubbles: true })); await sleep(); ok($$('.fl').length === 1, 'file search'); const q2 = $('[data-in="tq"]'); q2.value = ''; q2.dispatchEvent(new w.Event('input', { bubbles: true })); await sleep(); }
+ok(/Confidence/.test($('.dr').textContent) && /BBox/.test($('.dr').textContent) && /Size/.test($('.dr').textContent) && /Replace/.test($('.dr').textContent), 'card fields');
+await click($('[data-act="flt"]')); await go('drawings');
 // drawings list
 ok($$('tbody tr').length === 8 && /Demo data/.test(d.body.textContent), 'drawings list with 8 drawings + demo line');
 ok(!/Insulator String|Corrosion|Vegetation|Transistor|Potentiometer|Uptransformer|HVAC|Plumbing|lorem/i.test(d.body.textContent), 'no wrong classes or filler');

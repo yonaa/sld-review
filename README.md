@@ -10,8 +10,8 @@ Live: https://yonaa.github.io/sld-review/
 
 | Page | What it shows |
 | --- | --- |
-| Drawings | Eight substation SLDs with review status, detections found and left to check. Import an image to label by hand. |
-| Review | The drawing with a coloured box per detection and a list beside it. Confidence threshold slider, class and status filters, mark each one correct / not a symbol / change class (picker with real symbols and part codes), add a missed symbol by clicking the drawing, bulk-accept high confidence, undo, keyboard J K A R C, zoom and fit, export CSV, JSON or an SVG with boxes. |
+| Workspace | Opens first. Files on the left in folders with search, the drawing in the centre with a coloured box per detection, a card per detection on the right: class, confidence, box, size, and Replace / correct / not a symbol. Filter by class or status, set the confidence threshold, add a missed symbol by clicking the drawing, undo, keyboard J K A R C, zoom and fit. Import an image to label by hand; export CSV, JSON or an SVG with boxes. |
+| Drawings | The eight substation drawings in one table with review status, detections found and left to check. |
 | Analyzer | Model results from reviewer decisions: precision and recall per class, confidence of right and wrong detections, a suggested threshold, the most common mix-ups, who reviewed what. |
 | Symbol library | The 13 classes with symbol, part code, meaning and how often each appears. |
 
