@@ -76,14 +76,14 @@ const route = () => location.hash.slice(1) || 'drawings';
 
 /* ---------- shell ---------- */
 const NAV = [['drawings', 'Drawings'], ['analyzer', 'Analyzer'], ['symbols', 'Symbol library']];
-const shell = () => {
+const shell = () => { applyDens();
   const r = route(), u = me(), cur = r.startsWith('d-') ? 'drawings' : r;
   $('#top').innerHTML = `<a class="logo" href="#drawings" style="text-decoration:none"><b></b>SLD Review <small class="dsk">${esc(ORG.n)}</small></a>
   <nav class="mainnav" aria-label="Main">${NAV.map(([h, l]) => `<a href="#${h}" class="${cur === h ? 'on' : ''}" ${cur === h ? 'aria-current="page"' : ''}>${l}</a>`).join('')}</nav><span class="sp"></span>
   <span class="s muted dsk">Model <b class="num strong">${MODEL.n} ${MODEL.v}</b></span>
   <div class="ddw"><button class="dd" data-pop="me" aria-haspopup="true" aria-expanded="${pop === 'me'}" aria-label="Reviewer and theme"><span class="av" style="--c:${u.c}">${u.n.split(' ').map(x => x[0]).join('')}</span><span class="dsk">${esc(u.n.split(' ')[0])}</span> ${CHEV}</button>${pop === 'me' ? `<div class="pop" role="menu">
     <div class="over" style="padding:8px 12px">Reviewing as</div>${REVIEWERS.map(r => `<button role="menuitemradio" aria-checked="${S.me === r.id}" data-me="${r.id}">${esc(r.n)}<small>${esc(r.role)}</small></button>`).join('')}
-    <div class="over" style="padding:6px 12px">Theme</div>${[['', 'System'], ['dark', 'Dark'], ['light', 'Light']].map(([k, l]) => `<button role="menuitemradio" aria-checked="${S.theme === k}" data-theme="${k}">${l}</button>`).join('')}
+    ${densMenu()}<div class="over" style="padding:6px 12px">Theme</div>${[['', 'System'], ['dark', 'Dark'], ['light', 'Light']].map(([k, l]) => `<button role="menuitemradio" aria-checked="${S.theme === k}" data-theme="${k}">${l}</button>`).join('')}
     <div class="over" style="padding:6px 12px">Demo</div><button role="menuitem" data-act="reset">Reset demo data<small>Undo stays available for 6 seconds</small></button></div>` : ''}</div>`;
 };
 

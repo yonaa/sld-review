@@ -27,3 +27,7 @@ node smoke.js     # jsdom smoke test
 ```
 
 claude.ai artifact: https://claude.ai/artifact/MdT5sr4Tpxs68KvmFrAuNL (slug a70d9fb1-b555-41c8-8e1b-45e8e71fe5dd). Republish index.html there after every push. Download buttons do nothing inside the artifact viewer; Copy works there.
+
+## Spacing
+
+Comfort or Compact, in the same menu as the theme. Compact is the default with a mouse on a wide window; touch screens start on Comfort and phones always use it. Test: `node smoke-density.js`.

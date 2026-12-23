@@ -235,6 +235,23 @@ dialog{width:min(560px,calc(100vw - 20px))}
 }
 
 .num,.tn{font-variant-numeric:tabular-nums}
+/* Spacing. Comfort = the styles above. Compact = html.compact, set by density.js for mouse users on wide windows only. */
+.compact body{font-size:14px;line-height:1.4}
+.compact .btn,.compact .ghost,.compact .dd,.compact .dd.scn,.compact .search,.compact .field input:not([type=checkbox]):not([type=radio]),.compact .field select,.compact select,.compact .tabs button,.compact .tabs2 a{min-height:36px}
+.compact .search{height:36px;font-size:14px}.compact .ghost{width:36px;height:36px}.compact .btn{padding:0 12px}
+.compact .field input,.compact .field select,.compact .field textarea{font-size:14px}
+.compact .btn.sm,.compact .dd.sm,.compact .chip,.compact .sg button,.compact #nav a,.compact .mainnav a,.compact .tbl select{min-height:32px}
+.compact .ghost.sm{width:32px;height:32px;min-height:32px}
+.compact .pop button{min-height:32px;padding:6px 12px}.compact .pop .chk{min-height:32px;padding:4px 12px}
+.compact #top{padding-top:6px;padding-bottom:6px}.compact #view{padding-top:15px;padding-bottom:40px;gap:15px}
+.compact .title h1{font-size:24px}.compact h2{font-size:16px}.compact h3{font-size:15px}
+.compact .card{padding:15px;gap:10px}
+.compact .kpis{gap:10px}.compact .kpi{padding:10px 15px;gap:4px}.compact .kpi .v{font-size:24px}
+.compact .tbl td{padding:4px 10px;height:36px}.compact .tbl th{padding:6px 10px}
+.compact .steps button{min-height:36px;padding:4px 10px}.compact .dc{padding:8px 0}
+.compact .lines .ln{padding:6px 0}.compact .oc{padding:8px 12px}.compact .inv{padding:20px;gap:15px}
+.compact .qs button,.compact .qs input{height:34px}.compact .tbl input.q{min-height:32px;font-size:14px}
+.compact .kcol{padding:8px}.compact .kcard{padding:8px;gap:4px}
 </style>
 </head>
 <body>
@@ -346,6 +363,25 @@ DRAWINGS.forEach((d, i) => {
   if (share === 1) d.sy.filter(s => !d.det.some(x => x.truth === s.id)).forEach(s => d.det.push({ id: d.id + '-m' + s.id.split('-')[1], c: s.c, conf: null, box: [s.cx - s.w / 2 - 3, s.cy - s.h / 2 - 3, s.cx + s.w / 2 + 3, s.cy + s.h / 2 + 3].map(Math.round), st: 'added', by, at: `2026-12-${String(12 + i).padStart(2, '0')}` }));
   d.det.forEach(x => { delete x.truth; delete x.ok; delete x.true; delete x.dup; delete x.text; }); // the app only sees what a reviewer sees
 });
+/* ---------- spacing: Comfort or Compact, same file in every Time Blocking app ----------
+   Compact is the default with a mouse on a wide window. Touch screens start on Comfort; phones always use it.
+   One choice is shared by all apps on the same site. */
+const densPick = v => { try { if (v) localStorage.setItem('tb-density', v); return localStorage.getItem('tb-density'); } catch (e) { return v; } };
+let densV = densPick();
+const densCan = () => matchMedia('(pointer: fine)').matches && innerWidth > 900 && densHere();
+const densWant = () => densV ? densV === 'compact' : !matchMedia('(any-pointer: coarse)').matches;
+const applyDens = () => document.documentElement.classList.toggle('compact', densCan() && densWant());
+const densMenu = () => { if (!densCan()) return ''; const id = document.documentElement.lang === 'id'; return `<div class="over" style="padding:6px 12px">${id ? 'Kerapatan' : 'Spacing'}</div>${[['comfort', id ? 'Lega' : 'Comfort'], ['compact', id ? 'Rapat' : 'Compact']].map(([k, l]) => `<button type="button" role="menuitemradio" aria-checked="${densWant() === (k === 'compact')}" data-dens="${k}">${l}</button>`).join('')}`; };
+document.addEventListener('click', e => {
+  const b = e.target.closest?.('[data-dens]'); if (!b) return;
+  densV = b.dataset.dens; densPick(densV); applyDens();
+  document.querySelectorAll('[data-dens]').forEach(x => x.setAttribute('aria-checked', x.dataset.dens === densV));
+  dispatchEvent(new Event('resize'));
+});
+addEventListener('resize', applyDens);
+const densHere = () => true;
+applyDens(); // so sign-in and loading screens match
+
 {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -424,14 +460,14 @@ const route = () => location.hash.slice(1) || 'drawings';
 
 /* ---------- shell ---------- */
 const NAV = [['drawings', 'Drawings'], ['analyzer', 'Analyzer'], ['symbols', 'Symbol library']];
-const shell = () => {
+const shell = () => { applyDens();
   const r = route(), u = me(), cur = r.startsWith('d-') ? 'drawings' : r;
   $('#top').innerHTML = `<a class="logo" href="#drawings" style="text-decoration:none"><b></b>SLD Review <small class="dsk">${esc(ORG.n)}</small></a>
   <nav class="mainnav" aria-label="Main">${NAV.map(([h, l]) => `<a href="#${h}" class="${cur === h ? 'on' : ''}" ${cur === h ? 'aria-current="page"' : ''}>${l}</a>`).join('')}</nav><span class="sp"></span>
   <span class="s muted dsk">Model <b class="num strong">${MODEL.n} ${MODEL.v}</b></span>
   <div class="ddw"><button class="dd" data-pop="me" aria-haspopup="true" aria-expanded="${pop === 'me'}" aria-label="Reviewer and theme"><span class="av" style="--c:${u.c}">${u.n.split(' ').map(x => x[0]).join('')}</span><span class="dsk">${esc(u.n.split(' ')[0])}</span> ${CHEV}</button>${pop === 'me' ? `<div class="pop" role="menu">
     <div class="over" style="padding:8px 12px">Reviewing as</div>${REVIEWERS.map(r => `<button role="menuitemradio" aria-checked="${S.me === r.id}" data-me="${r.id}">${esc(r.n)}<small>${esc(r.role)}</small></button>`).join('')}
-    <div class="over" style="padding:6px 12px">Theme</div>${[['', 'System'], ['dark', 'Dark'], ['light', 'Light']].map(([k, l]) => `<button role="menuitemradio" aria-checked="${S.theme === k}" data-theme="${k}">${l}</button>`).join('')}
+    ${densMenu()}<div class="over" style="padding:6px 12px">Theme</div>${[['', 'System'], ['dark', 'Dark'], ['light', 'Light']].map(([k, l]) => `<button role="menuitemradio" aria-checked="${S.theme === k}" data-theme="${k}">${l}</button>`).join('')}
     <div class="over" style="padding:6px 12px">Demo</div><button role="menuitem" data-act="reset">Reset demo data<small>Undo stays available for 6 seconds</small></button></div>` : ''}</div>`;
 };
 
