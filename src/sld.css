@@ -87,3 +87,9 @@ dialog{width:min(560px,calc(100vw - 20px))}
   .stack td:empty{display:none}.an td:nth-child(2){width:auto}
 }
 .badge .bi{color:var(--c);font-weight:800}
+
+/* branch lines from the folder to each file; the path to the open file is lit */
+.tree .fl{position:relative;width:calc(100% - 26px);margin-left:26px}.tree .fl::before,.tree .fl::after{content:'';position:absolute;left:-11px;pointer-events:none;box-sizing:border-box}
+.tree .fl::before{top:-3px;width:11px;height:calc(50% + 3px);border:solid var(--line2);border-width:0 0 1.5px 1.5px;border-bottom-left-radius:9px}
+.tree .fl:has(+ .fl)::after{top:-3px;bottom:-3px;width:1.5px;background:var(--line2)}
+.tree .fl:has(~ .fl.on):not(:has(~ .fd ~ .fl.on))::after{background:var(--accent)}.tree .fl.on::before{border-color:var(--accent);z-index:1}
