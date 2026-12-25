@@ -93,3 +93,5 @@ dialog{width:min(560px,calc(100vw - 20px))}
 .tree .fl::before{top:-3px;width:11px;height:calc(50% + 3px);border:solid var(--line2);border-width:0 0 1.5px 1.5px;border-bottom-left-radius:9px}
 .tree .fl:has(+ .fl)::after{top:-3px;bottom:-3px;width:1.5px;background:var(--line2)}
 .tree .fl:has(~ .fl.on):not(:has(~ .fd ~ .fl.on))::after{background:var(--accent)}.tree .fl.on::before{border-color:var(--accent);z-index:1}
+/* larger click and touch area, same look */
+.lk,.link,.ln{position:relative}.lk::after,.link::after,.ln::after{content:"";position:absolute;inset:-4px}@media(pointer:coarse){.lk::after,.link::after,.ln::after{inset:-10px -4px}}
