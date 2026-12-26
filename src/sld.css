@@ -9,7 +9,7 @@
 .search{width:min(260px,100%)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
 .kpi{all:unset;box-sizing:border-box;background:var(--surface);border-radius:15px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
-a.kpi{cursor:pointer}a.kpi:hover{background:var(--raised)}.kpi:focus-visible{outline:2px solid var(--accent)}
+a.kpi{cursor:pointer}a.kpi:hover{background:var(--raised)}.kpi:focus-visible{outline:2px solid var(--accent-g)}
 .kpi .v{font:500 34px/1 'Libre Franklin',sans-serif;color:var(--strong)}.kpi .v small{font-size:15px;color:var(--muted)}.kpi .l{font-weight:700}.kpi .x{font-size:13px;color:var(--muted)}
 label.btn input{display:none}
 kbd{font:600 11px 'Libre Franklin',sans-serif;padding:1px 5px;border:1px solid var(--line2);border-radius:4px;color:var(--muted)}
@@ -22,7 +22,7 @@ kbd{font:600 11px 'Libre Franklin',sans-serif;padding:1px 5px;border:1px solid v
 .tools{display:flex;gap:2px;padding:4px;border-radius:12px;background:var(--surface)}
 .tools a,.tools button,.tools label{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border-radius:9px;font-weight:600;color:var(--text);white-space:nowrap}
 .compact .tools a,.compact .tools button,.compact .tools label{min-height:34px}
-.tools :is(a,button,label):hover{background:var(--nsoft)}.tools .on{background:var(--asoft);color:var(--accent)}.tools :focus-visible{outline:2px solid var(--accent)}
+.tools :is(a,button,label):hover{background:var(--nsoft)}.tools .on{background:var(--asoft);color:var(--accent)}.tools :focus-visible{outline:2px solid var(--accent-g)}
 .wsp #top{border-bottom:0}
 main#view.ws{max-width:none;width:100%;margin:0;padding:0 12px 12px;display:grid;grid-template-columns:auto minmax(0,1fr) 325px;gap:12px}
 .tree,.pn{background:var(--surface);border-radius:15px;padding:10px;overflow:auto}
@@ -32,7 +32,7 @@ main#view.ws{max-width:none;width:100%;margin:0;padding:0 12px 12px;display:grid
 .fd,.fl{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:7px;width:100%;min-height:36px;padding:4px 8px;border-radius:8px;font-size:14px}
 .fd{font-weight:700;color:var(--strong)}.fd>svg:first-child{transform:rotate(-90deg)}.fd[aria-expanded=true]>svg:first-child{transform:none}
 .fl{padding-left:32px;color:var(--text)}.fl small{display:block;color:var(--muted);font-size:12px}.fd svg,.fl svg{flex:none}
-.fd:hover,.fl:hover{background:var(--nsoft)}.fl.on{background:var(--asoft);color:var(--accent)}.fd:focus-visible,.fl:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.fd:hover,.fl:hover{background:var(--nsoft)}.fl.on{background:var(--asoft);color:var(--accent)}.fd:focus-visible,.fl:focus-visible{outline:2px solid var(--accent-g);outline-offset:-2px}
 .cv{display:flex;flex-direction:column;gap:8px;align-items:center}
 .cvh,.cvb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}.cvt{text-align:center}.cvt h1{font-size:18px}
 .canvas{flex:1;width:100%;min-height:0;overflow:auto;border-radius:10px;background:var(--canvas)}
@@ -57,12 +57,12 @@ main#view.ws{max-width:none;width:100%;margin:0;padding:0 12px 12px;display:grid
 .pn{display:flex;flex-direction:column;gap:10px}.pn>*{flex:none}
 .pnh{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:36px}.pnh .link{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.pnh .el{overflow:hidden;text-overflow:ellipsis;max-width:150px}
 .pnh .picker{left:auto;right:0}
-.flt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px;padding:0 4px;font-size:13px;color:var(--muted);border-radius:6px}.flt:hover{color:var(--text)}.flt:focus-visible{outline:2px solid var(--accent)}.flt[aria-expanded=true] svg{transform:rotate(180deg)}
-.fbox{display:flex;flex-direction:column;gap:10px;padding-bottom:4px}.fbox input[type=range]{accent-color:var(--accent);padding:0}
+.flt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px;padding:0 4px;font-size:13px;color:var(--muted);border-radius:6px}.flt:hover{color:var(--text)}.flt:focus-visible{outline:2px solid var(--accent-g)}.flt[aria-expanded=true] svg{transform:rotate(180deg)}
+.fbox{display:flex;flex-direction:column;gap:10px;padding-bottom:4px}.fbox input[type=range]{accent-color:var(--accent-g);padding:0}
 .dl-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.dr{background:var(--canvas);border:1px solid transparent;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}.dr.on{border-color:var(--accent)}
+.dr{background:var(--canvas);border:1px solid transparent;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}.dr.on{border-color:var(--accent-g)}
 .dsel{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;font-size:13px}
-.dsel:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.dsel:focus-visible{outline:2px solid var(--accent-g);outline-offset:3px;border-radius:8px}
 .dt,.dk,.kv{display:flex;align-items:center;justify-content:space-between;gap:10px}.dt b{color:var(--strong)}.dt .badge b{color:var(--c)}
 .dk small{display:block;color:var(--muted);font-size:12px}.kv span{color:var(--muted)}.kv b{color:var(--strong);font-weight:600}.kv b.w-t{color:var(--warn)}
 .act{display:flex;gap:6px}.act .grow .btn{width:100%}
@@ -92,6 +92,6 @@ dialog{width:min(560px,calc(100vw - 20px))}
 .tree .fl{position:relative;width:calc(100% - 26px);margin-left:26px}.tree .fl::before,.tree .fl::after{content:'';position:absolute;left:-11px;pointer-events:none;box-sizing:border-box}
 .tree .fl::before{top:-3px;width:11px;height:calc(50% + 3px);border:solid var(--line2);border-width:0 0 1.5px 1.5px;border-bottom-left-radius:9px}
 .tree .fl:has(+ .fl)::after{top:-3px;bottom:-3px;width:1.5px;background:var(--line2)}
-.tree .fl:has(~ .fl.on):not(:has(~ .fd ~ .fl.on))::after{background:var(--accent)}.tree .fl.on::before{border-color:var(--accent);z-index:1}
+.tree .fl:has(~ .fl.on):not(:has(~ .fd ~ .fl.on))::after{background:var(--accent-g)}.tree .fl.on::before{border-color:var(--accent-g);z-index:1}
 /* larger click and touch area, same look */
 .lk,.link,.ln{position:relative}.lk::after,.link::after,.ln::after{content:"";position:absolute;inset:-4px}@media(pointer:coarse){.lk::after,.link::after,.ln::after{inset:-10px -4px}}
